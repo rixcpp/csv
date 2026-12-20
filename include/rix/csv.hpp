@@ -49,7 +49,7 @@
 #define RIXCPP_CSV_VERSION \
   (RIXCPP_CSV_VERSION_MAJOR * 10000 + RIXCPP_CSV_VERSION_MINOR * 100 + RIXCPP_CSV_VERSION_PATCH)
 
-namespace rixlib::csv
+namespace rix::csv
 {
   struct Options;
   struct WriteOptions;
@@ -1932,7 +1932,7 @@ namespace rixlib::csv
     [[nodiscard]] Table parse(const std::string &text,
                               const Options &opt = {}) const
     {
-      return rixlib::csv::parse(text, opt);
+      return rix::csv::parse(text, opt);
     }
 
     /**
@@ -1941,7 +1941,7 @@ namespace rixlib::csv
     [[nodiscard]] Table parse(std::istream &input,
                               const Options &opt = {}) const
     {
-      return rixlib::csv::parse(input, opt);
+      return rix::csv::parse(input, opt);
     }
 
     /**
@@ -1950,7 +1950,7 @@ namespace rixlib::csv
     [[nodiscard]] std::string write(const Table &table,
                                     const WriteOptions &opt = {}) const
     {
-      return rixlib::csv::write(table, opt);
+      return rix::csv::write(table, opt);
     }
 
     /**
@@ -1959,7 +1959,7 @@ namespace rixlib::csv
     [[nodiscard]] std::string write_row(const Row &row,
                                         const WriteOptions &opt = {}) const
     {
-      return rixlib::csv::write_row(row, opt);
+      return rix::csv::write_row(row, opt);
     }
 
     /**
@@ -1969,7 +1969,7 @@ namespace rixlib::csv
                   const Table &table,
                   const WriteOptions &opt = {}) const
     {
-      rixlib::csv::write_to(output, table, opt);
+      rix::csv::write_to(output, table, opt);
     }
 
     /**
@@ -1978,7 +1978,7 @@ namespace rixlib::csv
     [[nodiscard]] Table load(const std::string &path,
                              const Options &opt = {}) const
     {
-      return rixlib::csv::load(path, opt);
+      return rix::csv::load(path, opt);
     }
 
     /**
@@ -1988,7 +1988,7 @@ namespace rixlib::csv
               const Table &table,
               const WriteOptions &opt = {}) const
     {
-      rixlib::csv::save(path, table, opt);
+      rix::csv::save(path, table, opt);
     }
 
     /**
@@ -1996,10 +1996,10 @@ namespace rixlib::csv
      */
     [[nodiscard]] std::string version() const
     {
-      return rixlib::csv::version();
+      return rix::csv::version();
     }
   };
 
-} // namespace rixlib::csv
+} // namespace rix::csv
 
 #endif // RIXCPP_CSV_INCLUDE_RIX_CSV_HPP_INCLUDED

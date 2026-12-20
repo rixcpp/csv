@@ -10,14 +10,14 @@
 
 int main()
 {
-  const rixlib::csv::Csv csv{};
+  const rix::csv::Csv csv{};
 
   const std::string input =
       "name,language\n"
       "Ada,C++\n"
       "Gaspard,Vix\n";
 
-  const rixlib::csv::Table table = csv.parse(input);
+  const rix::csv::Table table = csv.parse(input);
 
   std::cout << "rows: " << table.size() << '\n';
 

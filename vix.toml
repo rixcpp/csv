@@ -1,0 +1,32 @@
+format = 1
+
+[project]
+name = "rix_csv"
+cxx-standard = "c++20"
+
+[[targets]]
+name = "rix_csv"
+kind = "interface"
+
+[targets.includes]
+interface = ["include"]
+
+[[targets]]
+name = "rix_csv_basic"
+kind = "executable"
+sources = ["examples/basic.cpp"]
+
+[targets.uses]
+private = ["rix_csv"]
+
+[[targets]]
+name = "rix_csv_tests"
+kind = "executable"
+sources = ["tests/csv_tests.cpp"]
+
+[targets.uses]
+private = ["rix_csv"]
+
+[[tests]]
+name = "rix_csv_tests"
+target = "rix_csv_tests"

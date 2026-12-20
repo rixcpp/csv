@@ -24,8 +24,8 @@ namespace
 
   void test_parse_single_row()
   {
-    const rixlib::csv::Table table =
-        rixlib::csv::parse("name,language,level\n");
+    const rix::csv::Table table =
+        rix::csv::parse("name,language,level\n");
 
     expect_true(table.size() == 1, "parse should return 1 row");
     expect_true(table[0].size() == 3, "row should contain 3 fields");
@@ -41,7 +41,7 @@ namespace
         "Ada,C++\n"
         "Gaspard,Vix\n";
 
-    const rixlib::csv::Table table = rixlib::csv::parse(input);
+    const rix::csv::Table table = rix::csv::parse(input);
 
     expect_true(table.size() == 3, "parse should return 3 rows");
     expect_true(table[0].size() == 2, "header row should contain 2 fields");
@@ -58,10 +58,10 @@ namespace
         "\n"
         "Ada,C++\n";
 
-    rixlib::csv::Options options{};
+    rix::csv::Options options{};
     options.skip_empty_lines = true;
 
-    const rixlib::csv::Table table = rixlib::csv::parse(input, options);
+    const rix::csv::Table table = rix::csv::parse(input, options);
 
     expect_true(table.size() == 2, "parse should skip empty lines when enabled");
     expect_true(table[1][0] == "Ada", "remaining data row should be Ada");
@@ -69,21 +69,21 @@ namespace
 
   void test_write_row()
   {
-    const rixlib::csv::Row row = {"Ada", "C++", "expert"};
-    const std::string output = rixlib::csv::write_row(row);
+    const rix::csv::Row row = {"Ada", "C++", "expert"};
+    const std::string output = rix::csv::write_row(row);
 
     expect_true(output == "Ada,C++,expert", "write_row should join fields with comma");
   }
 
   void test_write_table()
   {
-    const rixlib::csv::Table table = {
+    const rix::csv::Table table = {
         {"name", "language"},
         {"Ada", "C++"},
         {"Gaspard", "Vix"},
     };
 
-    const std::string output = rixlib::csv::write(table);
+    const std::string output = rix::csv::write(table);
 
     const std::string expected =
         "name,language\n"
@@ -95,13 +95,13 @@ namespace
 
   void test_csv_facade_parse_and_write()
   {
-    const rixlib::csv::Csv csv{};
+    const rix::csv::Csv csv{};
 
     const std::string input =
         "name,language\n"
         "Ada,C++\n";
 
-    const rixlib::csv::Table table = csv.parse(input);
+    const rix::csv::Table table = csv.parse(input);
 
     expect_true(table.size() == 2, "Csv::parse should return 2 rows");
     expect_true(table[1][0] == "Ada", "Csv::parse should parse data rows");
@@ -116,9 +116,9 @@ namespace
 
   void test_csv_facade_write_row()
   {
-    const rixlib::csv::Csv csv{};
+    const rix::csv::Csv csv{};
 
-    const rixlib::csv::Row row = {"Rix", "CSV"};
+    const rix::csv::Row row = {"Rix", "CSV"};
     const std::string output = csv.write_row(row);
 
     expect_true(

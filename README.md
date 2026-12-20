@@ -1,16 +1,37 @@
-# @rix/csv
+# rix/csv
 
-CSV parser and writer for Rix.
+A lightweight header-only C++20 library for CSV processing.
 
-`@rix/csv` is a small header-only C++ package for reading, writing, transforming, and inspecting CSV data.
+[Website](https://rixcpp.org) ·
+[Registry](https://registry.vixcpp.com) ·
+[GitHub](https://github.com/rixcpp/csv)
 
-It can be used independently, or through the unified `@rix/rix` facade.
+`rix/csv` provides a simple API for parsing, writing, transforming,
+and inspecting CSV data directly from C++.
+
+It supports configurable CSV formats, file and stream operations,
+column selection, row filtering, dialect detection, and streaming parsing.
+
+Developed as part of the Rix ecosystem by [Softadastra](https://softadastra.com)
+and distributed through the Vix package registry.
+
+## Features
+
+- Header-only C++20 library
+- CSV parsing and serialization
+- Configurable separators and quoting
+- File and stream operations
+- Header-based column access
+- Row filtering and field transformation
+- Column selection and extraction
+- CSV dialect detection
+- Streaming parser
+- Native Vix integration
 
 ## Installation
 
 ```bash
-vix add @rix/csv
-vix install
+vix add rixcpp/csv
 ```
 
 ## Basic usage
@@ -27,7 +48,7 @@ int main()
       "Ada,C++\n"
       "Gaspard,Vix\n";
 
-  const rixlib::csv::Table table = rixlib::csv::parse(input);
+  const rix::csv::Table table = rix::csv::parse(input);
 
   std::cout << "rows: " << table.size() << '\n';
 
@@ -66,7 +87,7 @@ const std::string input =
     "name,language\n"
     "Ada,C++\n";
 
-const rixlib::csv::Table table = rixlib::csv::parse(input);
+const rix::csv::Table table = rix::csv::parse(input);
 ```
 
 A table is represented as:
@@ -95,13 +116,13 @@ becomes:
 ## Write CSV
 
 ```cpp
-const rixlib::csv::Table table = {
+const rix::csv::Table table = {
     {"name", "language"},
     {"Ada", "C++"},
     {"Gaspard", "Vix"},
 };
 
-const std::string output = rixlib::csv::write(table);
+const std::string output = rix::csv::write(table);
 ```
 
 Output:
@@ -115,9 +136,9 @@ Gaspard,Vix
 ## Write a single row
 
 ```cpp
-const rixlib::csv::Row row = {"Ada", "C++", "expert"};
+const rix::csv::Row row = {"Ada", "C++", "expert"};
 
-const std::string line = rixlib::csv::write_row(row);
+const std::string line = rix::csv::write_row(row);
 ```
 
 Output:
@@ -129,11 +150,11 @@ Ada,C++,expert
 ## Parsing options
 
 ```cpp
-rixlib::csv::Options options{};
+rix::csv::Options options{};
 options.skip_empty_lines = true;
 options.trim_whitespace = true;
 
-const auto table = rixlib::csv::parse(input, options);
+const auto table = rix::csv::parse(input, options);
 ```
 
 Available options include:
@@ -152,7 +173,7 @@ options.max_fields_per_row = 0;
 You can also transform fields while parsing:
 
 ```cpp
-rixlib::csv::Options options{};
+rix::csv::Options options{};
 
 options.field_transformer = [](std::string &field)
 {
@@ -162,31 +183,31 @@ options.field_transformer = [](std::string &field)
   }
 };
 
-const auto table = rixlib::csv::parse(input, options);
+const auto table = rix::csv::parse(input, options);
 ```
 
 And filter rows:
 
 ```cpp
-rixlib::csv::Options options{};
+rix::csv::Options options{};
 
-options.row_filter = [](const rixlib::csv::Row &row)
+options.row_filter = [](const rix::csv::Row &row)
 {
   return row.size() == 2;
 };
 
-const auto table = rixlib::csv::parse(input, options);
+const auto table = rix::csv::parse(input, options);
 ```
 
 ## Writing options
 
 ```cpp
-rixlib::csv::WriteOptions options{};
+rix::csv::WriteOptions options{};
 options.separator = ';';
 options.line_ending = "\r\n";
 options.always_quote = true;
 
-const std::string output = rixlib::csv::write(table, options);
+const std::string output = rix::csv::write(table, options);
 ```
 
 Available write options include:
@@ -202,9 +223,9 @@ options.trim_before_write = false;
 ## Load and save files
 
 ```cpp
-const rixlib::csv::Table table = rixlib::csv::load("data.csv");
+const rix::csv::Table table = rix::csv::load("data.csv");
 
-rixlib::csv::save("output.csv", table);
+rix::csv::save("output.csv", table);
 ```
 
 ## Stream support
@@ -214,7 +235,7 @@ Parse from an input stream:
 ```cpp
 std::ifstream file("data.csv", std::ios::binary);
 
-const rixlib::csv::Table table = rixlib::csv::parse(file);
+const rix::csv::Table table = rix::csv::parse(file);
 ```
 
 Write to an output stream:
@@ -222,7 +243,7 @@ Write to an output stream:
 ```cpp
 std::ofstream file("output.csv", std::ios::binary);
 
-rixlib::csv::write_to(file, table);
+rix::csv::write_to(file, table);
 ```
 
 ## Dict-style reading
@@ -230,14 +251,14 @@ rixlib::csv::write_to(file, table);
 The first row can be treated as a header.
 
 ```cpp
-const auto table = rixlib::csv::parse(
+const auto table = rix::csv::parse(
     "name,language\n"
     "Ada,C++\n"
     "Gaspard,Vix\n");
 
-rixlib::csv::DictReader reader{table};
+rix::csv::DictReader reader{table};
 
-for (const rixlib::csv::RowView row : reader)
+for (const rix::csv::RowView row : reader)
 {
   std::cout << row["name"] << " uses " << row["language"] << '\n';
 }
@@ -253,21 +274,21 @@ Gaspard uses Vix
 ## Select columns
 
 ```cpp
-const auto selected = rixlib::csv::select_columns(table, {"name"});
+const auto selected = rix::csv::select_columns(table, {"name"});
 ```
 
 ## Read a column
 
 ```cpp
-const std::vector<std::string> names = rixlib::csv::column(table, "name");
+const std::vector<std::string> names = rix::csv::column(table, "name");
 ```
 
 ## Filter rows
 
 ```cpp
-const auto filtered = rixlib::csv::filter_rows(
+const auto filtered = rix::csv::filter_rows(
     table,
-    [](const rixlib::csv::Row &row)
+    [](const rix::csv::Row &row)
     {
       return row.size() >= 2 && row[1] == "C++";
     });
@@ -276,7 +297,7 @@ const auto filtered = rixlib::csv::filter_rows(
 ## Transform fields
 
 ```cpp
-const auto transformed = rixlib::csv::transform_fields(
+const auto transformed = rix::csv::transform_fields(
     table,
     [](std::string &field)
     {
@@ -287,7 +308,7 @@ const auto transformed = rixlib::csv::transform_fields(
 ## Describe a table
 
 ```cpp
-std::cout << rixlib::csv::describe(table);
+std::cout << rix::csv::describe(table);
 ```
 
 Example output:
@@ -302,12 +323,12 @@ csv::Table: 3 row(s), 2 column(s)
 ## Dialect detection
 
 ```cpp
-const auto dialect = rixlib::csv::sniff(sample);
+const auto dialect = rix::csv::sniff(sample);
 
-rixlib::csv::Options options{};
+rix::csv::Options options{};
 options.separator = dialect.separator;
 
-const auto table = rixlib::csv::parse(full_text, options);
+const auto table = rix::csv::parse(full_text, options);
 ```
 
 ## Streaming parser
@@ -317,8 +338,8 @@ Use `StreamingParser` when you want to process rows without storing the full tab
 ```cpp
 std::size_t count = 0;
 
-rixlib::csv::StreamingParser parser{
-    [&](const rixlib::csv::Row &row)
+rix::csv::StreamingParser parser{
+    [&](const rix::csv::Row &row)
     {
       ++count;
     }};
@@ -331,70 +352,99 @@ std::cout << "rows: " << count << '\n';
 ## Version
 
 ```cpp
-std::cout << rixlib::csv::version() << '\n';
-```
-
-## Unified Rix facade
-
-When used through `@rix/rix`, the package is mounted under `rix.csv`.
-
-```cpp
-#include <rix.hpp>
-
-int main()
-{
-  const auto table = rix.csv.parse("name,language\nAda,C++\n");
-
-  rix.debug.log("loaded {} rows", table.size());
-
-  return 0;
-}
+std::cout << rix::csv::version() << '\n';
 ```
 
 ## Design
 
-`@rix/csv` is header-only and keeps the data model simple.
+`rix/csv` is a header-only C++20 library built around a simple
+data model.
 
 ```cpp
-rixlib::csv::Row
-rixlib::csv::Table
+rix::csv::Row
+rix::csv::Table
 ```
 
-The package exposes free functions such as:
+The library exposes functions for common CSV operations without
+requiring a separate compiled library.
 
 ```cpp
-rixlib::csv::parse(...)
-rixlib::csv::write(...)
-rixlib::csv::write_row(...)
-rixlib::csv::load(...)
-rixlib::csv::save(...)
+rix::csv::parse(...)
+rix::csv::write(...)
+rix::csv::write_row(...)
+rix::csv::load(...)
+rix::csv::save(...)
 ```
 
-The unified facade package `@rix/rix` can mount these functions as:
-
-```cpp
-rix.csv.parse(...)
-rix.csv.write(...)
-```
+Applications can use the library independently of the Rix web framework.
 
 ## Build
+
+The project uses the native Vix build engine.
 
 ```bash
 vix build
 ```
 
+No CMake configuration is required.
+
+### Release build
+
+```bash
+vix build -r
+```
+
 ## Run example
 
 ```bash
-vix run
+vix run rix_csv_basic
 ```
 
 ## Tests
 
 ```bash
-vix tests
+vix test
 ```
+
+## Repository layout
+
+```text
+csv/
+├── include/
+│   └── rix/
+│       └── csv.hpp
+├── examples/
+│   └── basic.cpp
+├── tests/
+│   └── csv_tests.cpp
+├── vix.toml
+├── vix.package.toml
+├── README.md
+└── LICENSE
+```
+
+## Ecosystem
+
+`rix/csv` is part of the Rix ecosystem, a collection of native C++
+libraries developed by Softadastra for building efficient applications.
+
+- [Rix](https://rixcpp.org): Native C++ application framework and libraries.
+- [Vix.cpp](https://vixcpp.com): A C++ programming platform for native software development.
+- [Vix Registry](https://registry.vixcpp.com): Package discovery and distribution.
+- [Softadastra](https://softadastra.com): The company behind Rix and Vix.cpp.
+
+## Documentation
+
+Examples and usage instructions are currently available in this repository.
+
+Dedicated documentation will be available on the
+[Rix website](https://rixcpp.org).
+
+## Contributing
+
+Bug reports, feature requests, and contributions are welcome through
+the [GitHub repository](https://github.com/rixcpp/csv).
 
 ## License
 
-MIT
+MIT. See [LICENSE](LICENSE) for details.

@@ -1,0 +1,20 @@
+format = 1
+
+[package]
+source = "registry"
+registry = "vix"
+publisher = "rixcpp"
+name = "csv"
+version = "0.1.0"
+description = "A lightweight header-only C++20 library for reading and writing CSV files."
+license = "MIT"
+repository = "https://github.com/rixcpp/csv"
+keywords = ["cpp", "csv", "parser", "reader", "writer", "header-only"]
+
+[integration]
+type = "native-vix"
+include-roots = ["include"]
+
+[[exports]]
+name = "csv"
+project-target = "rix_csv"
