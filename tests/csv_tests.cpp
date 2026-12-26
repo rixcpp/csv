@@ -67,6 +67,26 @@ namespace
     expect_true(table[1][0] == "Ada", "remaining data row should be Ada");
   }
 
+  void test_bare_cr_records()
+  {
+    const rix::csv::Table expected = {{"a", "b"}, {"c", ""}};
+    expect_true(rix::csv::parse("a,b\rc,\r") == expected,
+                "a final CR should not add an extra empty field");
+    expect_true(rix::csv::parse("a,b\r\nc,\r\n") == expected,
+                "CRLF should give the same rows as bare CR");
+
+    try
+    {
+      (void)rix::csv::parse("a\r\"b\"x");
+      expect_true(false, "unexpected text after a closing quote should fail");
+    }
+    catch (const rix::csv::ParseError &error)
+    {
+      expect_true(error.line() == 2 && error.col() == 4,
+                  "the first byte after a bare CR should start at column one");
+    }
+  }
+
   void test_write_row()
   {
     const rix::csv::Row row = {"Ada", "C++", "expert"};
@@ -131,6 +151,7 @@ namespace
     test_parse_single_row();
     test_parse_table();
     test_parse_skips_empty_lines_when_enabled();
+    test_bare_cr_records();
     test_write_row();
     test_write_table();
     test_csv_facade_parse_and_write();

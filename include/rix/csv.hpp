@@ -584,7 +584,6 @@ namespace rix::csv
             commit_row();
             reset_col();
             state_ = State::START_FIELD;
-            --col_;
             push(c);
             return;
           }
@@ -606,6 +605,13 @@ namespace rix::csv
           throw ParseError(
               "unclosed quoted field at end of input",
               line_, col_);
+        }
+
+        if (state_ == State::AFTER_CR)
+        {
+          // The CR already committed the last field.
+          commit_row();
+          return;
         }
 
         // Flush pending content: a non-empty field, or a row that already has
